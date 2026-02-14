@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NovaChat Realtime</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div id="auth-container" class="active-screen">
+        <div class="auth-card glass-panel">
+            <h1>VibeChat</h1>
+            <p>welcome to next generation of messaging!</p>
+            
+            <div class="auth-form-container">
+                <input type="email" id="email-input" placeholder="Email" class="glass-input" style="margin-bottom: 10px;">
+                <input type="password" id="password-input" placeholder="Password" class="glass-input" style="margin-bottom: 10px;">
+                
+                <input type="text" id="username-input" placeholder="Username (Required for Sign Up)" class="glass-input" style="margin-bottom: 20px;">
+
+                <div class="auth-buttons">
+                    <button id="signin-btn" class="primary-btn">Sign In</button>
+                    <button id="signup-btn" class="secondary-btn">Create Account</button>
+                </div>
+                <p id="auth-error" style="color: #ff6b6b; margin-top: 15px; font-size: 0.9rem; min-height: 20px;"></p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="home-container" class="hidden-screen">
+        <header class="app-header">
+            <div class="user-info">
+               <img id="current-user-avatar" src="" alt="Profile" class="avatar small">
+               <h2 id="current-username">...</h2>
+            </div>
+            <button id="sign-out-btn" class="icon-btn">Logout</button>
+        </header>
+        
+        <div class="search-bar-container">
+             <input type="text" id="user-search-input" placeholder="Search users to chat..." class="glass-input">
+             <div id="search-results" class="glass-panel hidden"></div>
+        </div>
+
+        <h3>Recent Chats</h3>
+        <div id="chat-list-cascade" class="cascade-container">
+            </div>
+    </div>
+
+
+    <div id="chat-container" class="hidden-screen">
+        <header class="chat-header glass-panel top-bar">
+            <button id="back-btn" class="icon-btn">←</button>
+            <div class="chat-header-info">
+                <img id="chat-partner-avatar" src="" class="avatar small">
+                <h4 id="chat-partner-name">Chat Name</h4>
+            </div>
+        </header>
+
+        <div id="message-feed" class="starstream-container">
+            </div>
+
+        <div class="chat-input-area glass-panel bottom-bar">
+            <button class="icon-btn">📎</button>
+            <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+            <button id="send-btn" class="send-button">
+                <div class="shooting-star"></div>
+                ➤
+            </button>
+        </div>
+    </div>
+
+    <audio id="thock-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
